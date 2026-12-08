@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Експедиція «Термо-Калач» | Острів Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0B0F17',
+                        basalt: '#131A26',
+                        ember: '#FF5A1F',
+                        magma: '#FF2E00',
+                        snowfluff: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Користувацькі стилі для плавної анімації та текстур */
+        body {
+            background-color: #0B0F17;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(19, 26, 38, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ember-glow {
+            box-shadow: 0 0 35px rgba(255, 90, 31, 0.25);
+        }
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: #080B11;
+        }
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.28) 50%,
+                rgba(0,0,0,0.28)
+            );
+            background-size: 100% 4px;
+        }
+        @keyframes pulseHeat {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+        .heat-pulse {
+            animation: pulseHeat 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ember selection:text-white">
+
+    <!-- Сповіщення (замість alert) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="glass-card border-ember/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-ember animate-ping"></span>
+            <span id="toast-message" class="text-sm font-medium">Скопійовано у буфер обміну!</span>
+        </div>
+    </div>
+
+    <!-- Навігаційна панель -->
+    <nav class="sticky top-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-md relative">
+                        <div class="w-4 h-4 rounded-full bg-obsidian flex items-center justify-center">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ember"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-bold tracking-tight text-white text-sm sm:text-base block leading-none">ІНСТИТУТ КРИПТОБІОЛОГІЇ</span>
+                        <span class="font-mono text-[10px] text-ember tracking-widest uppercase">Сектор Чжан-Мбуку-09</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#business-card" class="hover:text-white transition">Візитка дослідника</a>
+                    <a href="#island" class="hover:text-white transition">Острів</a>
+                    <a href="#live-cam" class="hover:text-ember transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Камера спостереження
+                    </a>
+                    <a href="#gallery" class="hover:text-white transition">Фотоархів</a>
+                    <a href="#stats" class="hover:text-white transition">Статистика жертв</a>
+                </div>
+                <a href="#business-card" class="bg-ember hover:bg-orange-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-ember/20">
+                    Зв'язатися
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Головний екран (Hero) -->
+    <header class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <!-- Фонове світіння -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-ember/15 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Ліва колонка: Текст -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-orange-300">
+                        <span>⚠️ РІВЕНЬ ТЕРМІЧНОЇ ЗАГРОЗИ: ВИСОКИЙ (ДО 192°C)</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        Пухнасті білі калачики, які <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-ember to-red-500">запікають здобич живцем</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Офіційна наукова візитка та польовий реєстр експедиції на загублений вулканічний острів
+                        <strong class="text-white font-semibold">Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро</strong>.
+                        Тут мешкають <span class="italic text-amber-200">Пухнокулі Одноокі</span> — милі на вигляд сніжно-білі м'ячики-калачики з одним гігантським оком, які полюють роєм за допомогою екстремального термогенезу.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#live-cam" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-ember to-magma text-white font-semibold shadow-xl shadow-ember/25 hover:scale-[1.02] active:scale-[0.98] transition flex items-center gap-2">
+                            <span>🔥 Запустити симуляцію полювання</span>
+                        </a>
+                        <a href="#island" class="px-6 py-3.5 rounded-2xl glass-card hover:bg-white/10 text-white font-medium transition">
+                            Дослідити етимологію острова
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Права колонка: Картка-візитка власника сайту -->
+                <div id="business-card" class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl relative overflow-hidden ember-glow">
+                        <!-- Декоративний штамп -->
+                        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full border-2 border-dashed border-ember/30 flex items-center justify-center rotate-12 pointer-events-none">
+                            <span class="font-mono text-[10px] text-ember/60 text-center uppercase font-bold">ДОПУСК<br>ЕКСПЕДИЦІЇ<br>№ 884-UA</span>
+                        </div>
+
+                        <div class="flex items-center gap-4 mb-6">
+                            <!-- Процедурний аватар дослідника (SVG) -->
+                            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-white/15 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <rect width="100" height="100" fill="#162032"/>
+                                    <!-- Капелюх дослідника -->
+                                    <ellipse cx="50" cy="34" rx="34" ry="8" fill="#D97706"/>
+                                    <path d="M28 34 Q50 12 72 34 Z" fill="#F59E0B"/>
+                                    <!-- Обличчя -->
+                                    <circle cx="50" cy="52" r="18" fill="#FDBA74"/>
+                                    <!-- Окуляри тепловізійні -->
+                                    <rect x="34" y="45" width="14" height="10" rx="3" fill="#0F172A" stroke="#FF5A1F" stroke-width="2"/>
+                                    <rect x="52" y="45" width="14" height="10" rx="3" fill="#0F172A" stroke="#FF5A1F" stroke-width="2"/>
+                                    <line x1="48" y1="50" x2="52" y2="50" stroke="#FF5A1F" stroke-width="2"/>
+                                    <!-- Борода -->
+                                    <path d="M34 56 Q50 78 66 56 Q50 64 34 56 Z" fill="#E2E8F0"/>
+                                    <!-- Костюм -->
+                                    <path d="M22 95 Q50 72 78 95 Z" fill="#334155"/>
+                                    <circle cx="50" cy="84" r="3" fill="#FF5A1F"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-ember font-semibold">ПЕРСОНАЛЬНА ВІЗИТКА</span>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Д-р Орест Лютий-Мбамба</h2>
+                                <p class="text-sm text-slate-400">Провідний термо-криптозоолог, мандрівник</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6 border-l-2 border-ember pl-3.5">
+                            «Я провів 412 днів у вогнетривкому скафандрі серед пухнастих білих калачиків. Вони здаються янголятами, доки не почнуть котитися до вас із температурою духовки».
+                        </p>
+
+                        <div class="space-y-2.5 text-xs sm:text-sm font-mono mb-6">
+                            <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/5">
+                                <span class="text-slate-400">База:</span>
+                                <span class="text-white">Полтава — Архіпелаг Сюелун</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/5">
+                                <span class="text-slate-400">Спеціалізація:</span>
+                                <span class="text-amber-300">Піро-фауна та одноокі сфероїди</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/5">
+                                <span class="text-slate-400">Супутниковий зв'язок:</span>
+                                <span class="text-white">orest.kalach@island-ngwang.org</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="copyContact()" class="w-full py-2.5 px-4 rounded-xl bg-white text-obsidian font-semibold text-xs sm:text-sm hover:bg-slate-200 transition cursor-pointer">
+                                📋 Копіювати контакти
+                            </button>
+                            <button onclick="downloadVCard()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/10 transition cursor-pointer">
+                                💾 Зберегти vCard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Розділ 1: Назва острова та його загадкова етимологія -->
+    <section id="island" class="py-16 border-t border-white/10 bg-basalt/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-ember">Географічна аномалія • 04°19' пд. ш. 118°42' сх. д.</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+                    Острів Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро
+                </h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    Унікальна назва острова склалася внаслідок зустрічі стародавніх китайських мореплавців династії Мін та африканських племен банту, які разом потрапили під гарячий калачиковий обстріл.
+                </p>
+            </div>
+
+            <!-- Розшифровка назви по складах -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-t-amber-400">
+                    <div class="font-mono text-xs text-amber-400 mb-1">ЧЖАН (張) • кит.</div>
+                    <div class="text-lg font-bold text-white mb-2">«Роздутий / Круглий»</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Описує ідеально округлу форму берегової лінії та самих істот, що нагадують пухке тісто.</p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-t-orange-400">
+                    <div class="font-mono text-xs text-orange-400 mb-1">МБУКУ • банту</div>
+                    <div class="text-lg font-bold text-white mb-2">«Білий пух»</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Перше враження мандрівників, які здалеку сплутали хижих тваринок із бавовняними кульками.</p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-t-ember">
+                    <div class="font-mono text-xs text-ember mb-1">НГВАНГ • зулу/суахілі</div>
+                    <div class="text-lg font-bold text-white mb-2">«Той, що дивиться оком»</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Позначає гіпнотичний погляд єдиного центрального ока, яке ніколи не кліпає перед атакою.</p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-t-red-500">
+                    <div class="font-mono text-xs text-red-400 mb-1">СЮЕЛУН (雪爐) • кит.</div>
+                    <div class="text-lg font-bold text-white mb-2">«Снігова піч»</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Парадоксальне поєднання крижаного білого хутра та пекельного жару всередині зграї.</p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-t-purple-400">
+                    <div class="font-mono text-xs text-purple-400 mb-1">КІЛІМАНДЖАРО • суахілі</div>
+                    <div class="text-lg font-bold text-white mb-2">«Гора, що сяє»</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Вночі тисячі роїв світяться яскраво-помаранчевим світлом, немов розпечена лава на схилах.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Розділ 2: Інтерактивна Live-камера та симуляція термо-рою -->
+    <section id="live-cam" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-mono text-red-400 mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                        ПРЯМА ТРАНСЛЯЦІЯ З ДРОНА • СЕКТОР «ГАРЯЧИЙ КАЛАЧ»
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Інтерактивна симуляція поведінки</h2>
+                    <p class="text-slate-300 mt-2 max-w-2xl">
+                        Натискайте на екран, щоб підкинути приманку (краба або шматок м'яса), або активуйте режим <strong>«Термо-рій»</strong>, щоб побачити, як білі пухнасті калачики збираються в купу та запікають здобич!
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button id="btn-scatter" onclick="setSwarmMode(false)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/10 transition cursor-pointer">
+                        ⚪ Режим катання (Мирний)
+                    </button>
+                    <button id="btn-hunt" onclick="setSwarmMode(true)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-ember to-red-600 text-white text-sm font-semibold shadow-lg shadow-ember/30 hover:brightness-110 transition cursor-pointer">
+                        🔥 Режим полювання (Термо-рій)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Контейнер Canvas -->
+            <div class="glass-card rounded-3xl p-3 sm:p-4 border border-white/15 shadow-2xl">
+                <div class="relative rounded-2xl overflow-hidden bg-[#070A10] border border-white/10" style="height: 440px;">
+                    <canvas id="creatureCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+
+                    <!-- Телеметрія поверх Canvas -->
+                    <div class="absolute top-4 left-4 pointer-events-none font-mono text-xs space-y-1 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                        <div class="text-slate-400">ОСОБИН У КАДРІ: <span id="hud-count" class="text-white font-bold">24</span></div>
+                        <div class="text-slate-400">ТЕМПЕРАТУРА РОЮ: <span id="hud-temp" class="text-cyan-300 font-bold">36.6°C</span></div>
+                        <div class="text-slate-400">СТАТУС: <span id="hud-status" class="text-emerald-400 font-bold">ХАОТИЧНЕ КАТАННЯ</span></div>
+                    </div>
+
+                    <div class="absolute bottom-4 right-4 pointer-events-none font-mono text-[11px] text-slate-400 bg-black/60 px-3 py-1.5 rounded-lg">
+                        Клікніть у будь-яке місце поля, щоб перемістити ціль
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Розділ 3: Згенеровані польові фотографії (Процедурна графіка) -->
+    <section id="gallery" class="py-16 bg-basalt/50 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-ember">Архів польових знімків</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Згенеровані фотографії видів</h2>
+                <p class="text-slate-300 mt-2">
+                    Оскільки звичайні фотоапарати плавляться на відстані ближче 2 метрів від зграї, ці кадри відновлено за допомогою оптико-термічного синтезу.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Фото 1: Макропортрет -->
+                <div class="glass-card rounded-3xl p-4 flex flex-col">
+                    <div class="photo-frame aspect-[4/3] mb-4">
+                        <canvas id="photo1" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/70 font-mono text-[10px] text-white border border-white/10">
+                            КАДР #01 • МАКРОЗЙОМКА
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Пухнокуля Одноока (Sphaeropilus monoculus)</h3>
+                    <p class="text-xs font-mono text-amber-400 mt-0.5 mb-2">Народна назва: Білий Калачик-Жародув</p>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Діаметр 18–25 см. Тіло має форму пухкого бублика-калачика з наскрізним отвором у центрі, де розташоване єдине величезне око з термочутливою райдужкою.
+                    </p>
+                </div>
+
+                <!-- Фото 2: Катання як м'ячики -->
+                <div class="glass-card rounded-3xl p-4 flex flex-col">
+                    <div class="photo-frame aspect-[4/3] mb-4">
+                        <canvas id="photo2" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/70 font-mono text-[10px] text-emerald-300 border border-white/10">
+                            КАДР #02 • ВИСОКОШВИДКІСНА ЗЙОМКА
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Стрибунець Котигорошковий (Volvulus albus)</h3>
+                    <p class="text-xs font-mono text-emerald-400 mt-0.5 mb-2">Народна назва: Сніжний М'ячик-Попригун</p>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Не мають лап. Пересуваються, швидко розкручуючись і стрибаючи по вулканічних схилах як пружні тенісні м'ячики зі швидкістю до 42 км/год.
+                    </p>
+                </div>
+
+                <!-- Фото 3: Тепловізійний знімок запікання жертви -->
+                <div class="glass-card rounded-3xl p-4 flex flex-col">
+                    <div class="photo-frame aspect-[4/3] mb-4">
+                        <canvas id="photo3" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/70 font-mono text-[10px] text-ember border border-ember/40">
+                            КАДР #03 • ТЕПЛОВІЗОР (188°C)
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Великий Пончик-Піроман (Ignis krapfen)</h3>
+                    <p class="text-xs font-mono text-ember mt-0.5 mb-2">Народна назва: Пекельний Бублик</p>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Під час полювання збираються у щільну півсферу над здобиччю, розігрівають повітря до 190°C, доводять м'ясо до рум'яної скоринки і дружно з'їдають.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Розділ 4: Хто відкрив + Біологія, раціон та статистика жертв -->
+    <section id="stats" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                <!-- Історія відкриття -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card p-7 rounded-3xl border border-white/10">
+                        <span class="font-mono text-xs text-ember uppercase tracking-wider">Історія відкриття • 1998 рік</span>
+                        <h3 class="text-2xl font-bold text-white mt-2 mb-4">Хто їх відкрив?</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Вид було офіційно описано у жовтні 1998 року ексцентричним українсько-африканським натуралістом <strong class="text-white">професором Архімедом Квіткою-Нгве</strong> під час експедиції на шхуні «Смажений Карась».
+                        </p>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Висадившись на берег острова Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро, команда побачила сотні білих пухнастих кульок, що весело котилися до їхнього табору. Професор спробував погладити одного «калачика» — і за 14 секунд його польовий рюкзак із тушонкою перетворився на ідеально запечену страву.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-ember/10 border border-ember/25 text-xs text-orange-200 font-mono">
+                            «Вони не кусаються і не дряпаються. Вони просто обіймають вас усією родиною — і через три хвилини ви готові до подачі на стіл». — З щоденника А. Квітки-Нгве
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Статистика жертв на рік та раціон -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="font-mono text-xs text-ember uppercase tracking-wider">Річний звіт хижацтва</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Скільки жертв у рік та що вони їдять?</h3>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Незважаючи на милий вигляд, Пухнокулі — 100% облігатні м'ясоїди. Сире м'ясо їхній шлунок не перетравлює, тому термічна обробка здобичі є життєвою необхідністю.
+                        </p>
+                    </div>
+
+                    <!-- Лічильники жертв на рік -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">1 480</div>
+                            <div class="text-xs text-slate-400 mt-1">Острівних пацюків та ящірок / рік</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">340</div>
+                            <div class="text-xs text-slate-400 mt-1">Морських птахів (чайок та бакланів)</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ember">95</div>
+                            <div class="text-xs text-slate-400 mt-1">Кокосових крабів-гігантів / рік</div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl text-center border border-red-500/30">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-red-400">0.5</div>
+                            <div class="text-xs text-slate-400 mt-1">Черевиків неуважних туристів / рік</div>
+                        </div>
+                    </div>
+
+                    <!-- Детальний раціон (Прогрес-бари) -->
+                    <div class="glass-card p-6 rounded-3xl space-y-4">
+                        <h4 class="font-bold text-white text-base">Склад річного раціону зграї:</h4>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-slate-200">🦎 Запечені тропічні ящірки та гризуни</span>
+                                <span class="text-amber-300 font-bold">54%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-400 to-ember rounded-full" style="width: 54%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-slate-200">🦀 Краби-гриль у власному панцирі</span>
+                                <span class="text-orange-400 font-bold">28%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-orange-400 to-red-500 rounded-full" style="width: 28%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-slate-200">🐦 Птахи, що необачно сіли відпочити</span>
+                                <span class="text-red-400 font-bold">15%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-500 rounded-full" style="width: 15%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-slate-200">🥾 Забуті сардини та шкіряне взуття експедицій</span>
+                                <span class="text-purple-300 font-bold">3%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-purple-400 rounded-full" style="width: 3%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="border-t border-white/10 py-10 bg-obsidian text-center sm:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-slate-400 font-mono">
+                © 2026 Експедиційний реєстр острова Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро. Усі права захищено вогнетривким щитом.
+            </div>
+            <div class="text-xs text-slate-500">
+                Розроблено як наукова візитка криптозоолога • Згенеровано на HTML5 Canvas & SVG
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипти: Інтерактивна симуляція, процедурна генерація фотографій та функції візитки -->
+    <script>
+        // --- 1. Сповіщення та функції візитки ---
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                box.classList.remove('translate-y-4', 'opacity-0');
+            });
+            setTimeout(() => {
+                box.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => box.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        function copyContact() {
+            const contactText = "Д-р Орест Лютий-Мбамба | Криптозоолог | orest.kalach@island-ngwang.org | Острів Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро";
+            const tempInput = document.createElement("textarea");
+            tempInput.value = contactText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Контакти дослідника скопійовано у буфер обміну!");
+        }
+
+        function downloadVCard() {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:Лютий-Мбамба;Орест;;Д-р;",
+                "FN:Д-р Орест Лютий-Мбамба",
+                "ORG:Інститут Криптобіології та Піро-Фауни",
+                "TITLE:Провідний дослідник острова Чжан-Мбуку-Нгванг-Сюелун-Кіліманджаро",
+                "EMAIL;TYPE=INTERNET:orest.kalach@island-ngwang.org",
+                "NOTE:Спеціаліст із пухнастих білих калачиків (Sphaeropilus monoculus)",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Dr_Orest_Kalach_Researcher.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Файл візитки (.vcf) завантажено!");
+        }
+
+        // --- 2. Допоміжна функція малювання Пухнокулі Одноокої (Калачика) ---
+        function drawKalachCreature(ctx, x, y, radius, angle, heatLevel, lookX, lookY) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Теплове сяйво при нагріванні (полювання)
+            if (heatLevel > 0.05) {
+                const glowGrad = ctx.createRadialGradient(0, 0, radius * 0.5, 0, 0, radius * (1.6 + heatLevel * 0.9));
+                glowGrad.addColorStop(0, `rgba(255, 90, 20, ${0.55 * heatLevel})`);
+                glowGrad.addColorStop(0.6, `rgba(255, 46, 0, ${0.25 * heatLevel})`);
+                glowGrad.addColorStop(1, 'rgba(255, 46, 0, 0)');
+                ctx.fillStyle = glowGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Поворот тіла при катанні
+            ctx.save();
+            ctx.rotate(angle);
+
+            // Пухнасті ворсинки по периметру калачика
+            const spikes = 22;
+            ctx.beginPath();
+            for (let i = 0; i <= spikes * 2; i++) {
+                const a = (i * Math.PI) / spikes;
+                const r = i % 2 === 0 ? radius * 1.12 : radius * 0.94;
+                const px = Math.cos(a) * r;
+                const py = Math.sin(a) * r;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+
+            // Колір хутра: від сніжно-білого до розпечено-персикового
+            const rCol = 255;
+            const gCol = Math.round(252 - heatLevel * 95);
+            const bCol = Math.round(250 - heatLevel * 165);
+            ctx.fillStyle = `rgb(${rCol}, ${gCol}, ${bCol})`;
+            ctx.fill();
+
+            // Об'ємна тінь калачика
+            const bodyGrad = ctx.createRadialGradient(-radius * 0.25, -radius * 0.25, radius * 0.1, 0, 0, radius);
+            bodyGrad.addColorStop(0, 'rgba(255,255,255,0.6)');
+            bodyGrad.addColorStop(0.75, 'rgba(226,232,240,0.1)');
+            bodyGrad.addColorStop(1, 'rgba(100,116,139,0.35)');
+            ctx.fillStyle = bodyGrad;
+            ctx.fill();
+            ctx.restore();
+
+            // Центральне заглиблення калачика + Єдине гігантське око (завжди дивиться на ціль)
+            const eyeRadius = radius * 0.44;
+            ctx.fillStyle = '#1E293B';
+            ctx.beginPath();
+            ctx.arc(0, 0, eyeRadius * 1.12, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Білок ока
+            ctx.fillStyle = heatLevel > 0.4 ? '#FEF08A' : '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(0, 0, eyeRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Зіниця, що слідкує за здобиччю
+            const dx = lookX - x;
+            const dy = lookY - y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const maxOffset = eyeRadius * 0.35;
+            const px = (dx / dist) * Math.min(maxOffset, dist * 0.05);
+            const py = (dy / dist) * Math.min(maxOffset, dist * 0.05);
+
+            // Райдужка
+            ctx.fillStyle = heatLevel > 0.3 ? '#FF2E00' : '#0284C7';
+            ctx.beginPath();
+            ctx.arc(px, py, eyeRadius * 0.56, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Чорна зіниця
+            ctx.fillStyle = '#090D16';
+            ctx.beginPath();
+            ctx.arc(px, py, eyeRadius * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Блік в оці
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(px - eyeRadius * 0.16, py - eyeRadius * 0.16, eyeRadius * 0.14, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // --- 3. Генерація 3-х польових фотографій на Canvas ---
+        function renderFieldPhotos() {
+            // Фото 1: Макропортрет калачика на чорному вулканічному піску
+            const c1 = document.getElementById('photo1');
+            if (c1) {
+                c1.width = 480;
+                c1.height = 360;
+                const ctx = c1.getContext('2d');
+                const bg = ctx.createRadialGradient(240, 180, 20, 240, 180, 280);
+                bg.addColorStop(0, '#1E293B');
+                bg.addColorStop(1, '#090D16');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 480, 360);
+
+                // Вулканічні камінці
+                for (let i = 0; i < 60; i++) {
+                    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+                    ctx.beginPath();
+                    ctx.arc((i * 73) % 480, 260 + ((i * 29) % 100), 2 + (i % 4), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                drawKalachCreature(ctx, 240, 185, 86, 0.2, 0.15, 290, 150);
+            }
+
+            // Фото 2: Стрибунці, що котяться зі схилу зі слідом руху
+            const c2 = document.getElementById('photo2');
+            if (c2) {
+                c2.width = 480;
+                c2.height = 360;
+                const ctx = c2.getContext('2d');
+                const sky = ctx.createLinearGradient(0, 0, 0, 360);
+                sky.addColorStop(0, '#0F172A');
+                sky.addColorStop(1, '#1E293B');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, 480, 360);
+
+                // Схил гори
+                ctx.fillStyle = '#111827';
+                ctx.beginPath();
+                ctx.moveTo(0, 140);
+                ctx.lineTo(480, 310);
+                ctx.lineTo(480, 360);
+                ctx.lineTo(0, 360);
+                ctx.closePath();
+                ctx.fill();
+
+                // Траєкторії стрибків
+                ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                ctx.setLineDash([6, 6]);
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(40, 110);
+                ctx.quadraticCurveTo(130, 50, 190, 175);
+                ctx.quadraticCurveTo(260, 95, 340, 235);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                drawKalachCreature(ctx, 130, 115, 30, 1.4, 0, 340, 235);
+                drawKalachCreature(ctx, 240, 165, 36, 2.8, 0.05, 340, 235);
+                drawKalachCreature(ctx, 355, 230, 44, 4.1, 0.1, 440, 260);
+            }
+
+            // Фото 3: Тепловізійний знімок запікання здобичі
+            const c3 = document.getElementById('photo3');
+            if (c3) {
+                c3.width = 480;
+                c3.height = 360;
+                const ctx = c3.getContext('2d');
+                ctx.fillStyle = '#090414';
+                ctx.fillRect(0, 0, 480, 360);
+
+                // Епіцентр жару
+                const heat = ctx.createRadialGradient(240, 195, 10, 240, 195, 190);
+                heat.addColorStop(0, 'rgba(255, 255, 180, 0.95)');
+                heat.addColorStop(0.35, 'rgba(255, 90, 0, 0.75)');
+                heat.addColorStop(0.7, 'rgba(180, 0, 60, 0.35)');
+                heat.addColorStop(1, 'rgba(9, 4, 20, 0)');
+                ctx.fillStyle = heat;
+                ctx.fillRect(0, 0, 480, 360);
+
+                // Контур здобичі (великий краб у центрі)
+                ctx.fillStyle = '#3B0764';
+                ctx.beginPath();
+                ctx.ellipse(240, 200, 36, 24, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Коло розпечених калачиків навколо жертви
+                const count = 8;
+                for (let i = 0; i < count; i++) {
+                    const a = (i / count) * Math.PI * 2;
+                    const cx = 240 + Math.cos(a) * 76;
+                    const cy = 195 + Math.sin(a) * 62;
+                    drawKalachCreature(ctx, cx, cy, 34, a, 0.95, 240, 200);
+                }
+            }
+        }
+
+        // --- 4. Жива інтерактивна симуляція на HTML5 Canvas ---
+        const simCanvas = document.getElementById('creatureCanvas');
+        const simCtx = simCanvas.getContext('2d');
+        let creatures = [];
+        let isHunting = false;
+        let target = { x: 300, y: 200, active: true };
+        let swarmTemp = 36.6;
+
+        function resizeSimCanvas() {
+            const rect = simCanvas.parentElement.getBoundingClientRect();
+            simCanvas.width = rect.width;
+            simCanvas.height = rect.height;
+            target.x = simCanvas.width / 2;
+            target.y = simCanvas.height / 2;
+        }
+
+        function initCreatures() {
+            creatures = [];
+            const num = window.innerWidth < 640 ? 16 : 26;
+            for (let i = 0; i < num; i++) {
+                creatures.push({
+                    x: Math.random() * simCanvas.width,
+                    y: Math.random() * simCanvas.height,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    radius: 16 + Math.random() * 7,
+                    angle: Math.random() * Math.PI * 2,
+                    heat: 0,
+                    orbitAngle: (i / num) * Math.PI * 2,
+                    orbitDist: 52 + (i % 3) * 26
+                });
+            }
+            document.getElementById('hud-count').textContent = creatures.length;
+        }
+
+        function setSwarmMode(hunting) {
+            isHunting = hunting;
+            const statusEl = document.getElementById('hud-status');
+            if (isHunting) {
+                statusEl.textContent = 'ТЕРМО-РІЙ: ЗАПІКАННЯ ЗДОБИЧІ!';
+                statusEl.className = 'text-ember font-bold';
+                showToast('🔥 Термо-рій активовано! Калачики збираються та розігріваються до 190°C');
+            } else {
+                statusEl.textContent = 'ХАОТИЧНЕ КАТАННЯ';
+                statusEl.className = 'text-emerald-400 font-bold';
+            }
+        }
+
+        // Клік / тап по полю симуляції
+        simCanvas.addEventListener('pointerdown', (e) => {
+            const rect = simCanvas.getBoundingClientRect();
+            target.x = e.clientX - rect.left;
+            target.y = e.clientY - rect.top;
+            if (!isHunting) {
+                setSwarmMode(true);
+            }
+        });
+
+        function animateSimulation() {
+            simCtx.clearRect(0, 0, simCanvas.width, simCanvas.height);
+
+            // Сітка локатора на фоні
+            simCtx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+            simCtx.lineWidth = 1;
+            const step = 45;
+            for (let x = 0; x < simCanvas.width; x += step) {
+                simCtx.beginPath();
+                simCtx.moveTo(x, 0);
+                simCtx.lineTo(x, simCanvas.height);
+                simCtx.stroke();
+            }
+            for (let y = 0; y < simCanvas.height; y += step) {
+                simCtx.beginPath();
+                simCtx.moveTo(0, y);
+                simCtx.lineTo(simCanvas.width, y);
+                simCtx.stroke();
+            }
+
+            // Плавна зміна температури рою
+            const targetTemp = isHunting ? 189.4 : 36.6;
+            swarmTemp += (targetTemp - swarmTemp) * 0.04;
+            const tempEl = document.getElementById('hud-temp');
+            tempEl.textContent = swarmTemp.toFixed(1) + '°C';
+            tempEl.className = swarmTemp > 100 ? 'text-red-400 font-bold' : 'text-cyan-300 font-bold';
+
+            // Малюємо приманку / жертву у точці target
+            if (isHunting) {
+                // Теплова хвиля навколо жертви
+                const roastGlow = simCtx.createRadialGradient(target.x, target.y, 5, target.x, target.y, 135);
+                roastGlow.addColorStop(0, 'rgba(255, 110, 20, 0.45)');
+                roastGlow.addColorStop(1, 'rgba(255, 46, 0, 0)');
+                simCtx.fillStyle = roastGlow;
+                simCtx.beginPath();
+                simCtx.arc(target.x, target.y, 135, 0, Math.PI * 2);
+                simCtx.fill();
+
+                // Іконка здобичі (краб / м'ясо)
+                simCtx.font = '28px sans-serif';
+                simCtx.textAlign = 'center';
+                simCtx.textBaseline = 'middle';
+                simCtx.fillText('🦀', target.x, target.y);
+            } else {
+                simCtx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                simCtx.beginPath();
+                simCtx.arc(target.x, target.y, 14, 0, Math.PI * 2);
+                simCtx.stroke();
+            }
+
+            // Оновлення та рендер кожного калачика
+            creatures.forEach((c) => {
+                if (isHunting) {
+                    // Обертання щільним роєм навколо здобичі
+                    c.orbitAngle += 0.035;
+                    const destX = target.x + Math.cos(c.orbitAngle) * c.orbitDist;
+                    const destY = target.y + Math.sin(c.orbitAngle) * c.orbitDist;
+                    c.vx = (destX - c.x) * 0.08;
+                    c.vy = (destY - c.y) * 0.08;
+                    c.heat += (1 - c.heat) * 0.04;
+                } else {
+                    // Вільне катання та відскоки як м'ячики
+                    c.heat += (0 - c.heat) * 0.05;
+                    if (Math.hypot(c.vx, c.vy) < 1.5) {
+                        c.vx += (Math.random() - 0.5) * 1.2;
+                        c.vy += (Math.random() - 0.5) * 1.2;
+                    }
+                    // Обмеження максимальної швидкості
+                    const speed = Math.hypot(c.vx, c.vy);
+                    if (speed > 4.2) {
+                        c.vx = (c.vx / speed) * 4.2;
+                        c.vy = (c.vy / speed) * 4.2;
+                    }
+                }
+
+                c.x += c.x + c.vx < c.radius || c.x + c.vx > simCanvas.width - c.radius ? (c.vx *= -1) : c.vx;
+                c.y += c.y + c.vy < c.radius || c.y + c.vy > simCanvas.height - c.radius ? (c.vy *= -1) : c.vy;
+
+                // Обертання пропорційно швидкості руху
+                c.angle += (c.vx + c.vy) * 0.04;
+
+                drawKalachCreature(simCtx, c.x, c.y, c.radius, c.angle, c.heat, target.x, target.y);
+            });
+
+            requestAnimationFrame(animateSimulation);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeSimCanvas();
+        });
+
+        window.onload = function () {
+            renderFieldPhotos();
+            resizeSimCanvas();
+            initCreatures();
+            animateSimulation();
+        };
+    </script>
+</body>
+</html>
